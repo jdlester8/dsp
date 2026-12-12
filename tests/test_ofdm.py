@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from waveform.ofdm import OFDM
-from modulation.qam64 import qam64_cpu
+from waveforms.ofdm import OFDM
+from modulation.qam import qam_cpu
 
 
 @pytest.fixture
@@ -27,7 +27,7 @@ def test_round_trip(ofdm):
         dtype=np.uint8
     )
 
-    symbols = qam64_cpu(bits)
+    symbols = qam_cpu(bits, order=64)
 
     waveform, grid, padding = ofdm.modulate(symbols)
 
@@ -145,7 +145,7 @@ def test_cpu_gpu_equivalence(ofdm):
         dtype=np.uint8
     )
 
-    symbols = qam64_cpu(bits)
+    symbols = qam_cpu(bits, order=64)
 
     cpu_waveform, _, _ = ofdm.modulate(symbols)
     gpu_waveform, _, padding = gpu.modulate(symbols)
