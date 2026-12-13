@@ -7,7 +7,7 @@ from benchmarks.benchmark_modulation import (
     benchmark_modulation,
     print_results
 )
-from visualization.benchmark import plot_benchmarks
+from visualizations.benchmark import plot_benchmarks
 
 def main():
 
